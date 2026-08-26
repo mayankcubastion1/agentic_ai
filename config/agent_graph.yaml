@@ -1,0 +1,44 @@
+agents:
+  supervisor:
+    max_hops: 3
+    specialists:
+      - knowledge
+      - exam
+      - candidate
+  knowledge:
+    tools: []
+    privilege: public_read
+  exam:
+    tools: []
+    privilege: public_read
+  candidate:
+    tools:
+      - candidate_application_status
+      - candidate_admit_card_status
+    privilege: candidate_self_read
+  evidence_verifier:
+    tools: []
+  response_composer:
+    tools: []
+
+routing:
+  personal_keywords:
+    - my application
+    - my status
+    - my admit
+    - mera application
+    - mera status
+    - payment
+    - application status
+    - admit card
+  exam_keywords:
+    - age limit
+    - fee
+    - syllabus
+    - eligibility
+    - cut off
+    - cutoff
+    - notification
+    - exam date
+    - umar
+    - shulk

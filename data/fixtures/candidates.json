@@ -1,0 +1,26 @@
+{
+  "candidates": [
+    {
+      "subject_id": "cand-1001",
+      "name": "Asha Verma",
+      "exam": "CGL",
+      "exam_cycle": "2026",
+      "application_id": "CGL2026-1001",
+      "application_status": "Payment Successful — Application Under Scrutiny",
+      "payment_status": "SUCCESS",
+      "admit_card_status": "Not Released",
+      "region": "NR"
+    },
+    {
+      "subject_id": "cand-2002",
+      "name": "Ravi Kumar",
+      "exam": "CHSL",
+      "exam_cycle": "2026",
+      "application_id": "CHSL2026-2002",
+      "application_status": "Application Accepted",
+      "payment_status": "SUCCESS",
+      "admit_card_status": "Available for Download",
+      "region": "CR"
+    }
+  ]
+}

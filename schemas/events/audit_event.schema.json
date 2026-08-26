@@ -1,0 +1,15 @@
+{
+  "type": "object",
+  "required": ["event_type", "timestamp"],
+  "properties": {
+    "event_id": { "type": "string" },
+    "event_type": {
+      "type": "string",
+      "enum": ["chat_response", "tool_allow", "tool_deny", "ingestion", "index_swap"]
+    },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "subject_id": { "type": ["string", "null"] },
+    "conversation_id": { "type": ["string", "null"] },
+    "details": { "type": "object" }
+  }
+}

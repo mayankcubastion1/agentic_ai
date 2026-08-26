@@ -1,0 +1,11 @@
+replicaCount: 2
+image:
+  repository: ssc-genai-api
+  tag: "0.1.0"
+  pullPolicy: IfNotPresent
+service:
+  port: 80
+  targetPort: 8080
+env:
+  SSC_GENERATOR_BACKEND: deterministic
+  SSC_ALLOW_CLOUD_LLM: "false"

@@ -1,0 +1,53 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ssc-genai-config
+  namespace: ssc-genai
+data:
+  SSC_GENERATOR_BACKEND: deterministic
+  SSC_INDEX_ALIAS: ssc-public-current
+---
+# Scaffold only — not production-complete.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ssc-genai-api
+  namespace: ssc-genai
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ssc-genai-api
+  template:
+    metadata:
+      labels:
+        app: ssc-genai-api
+    spec:
+      containers:
+        - name: api
+          image: ssc-genai-api:0.1.0
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: ssc-genai-config
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 8080
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ssc-genai-api
+  namespace: ssc-genai
+spec:
+  selector:
+    app: ssc-genai-api
+  ports:
+    - port: 80
+      targetPort: 8080

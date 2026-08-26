@@ -1,0 +1,17 @@
+generator:
+  backend: deterministic  # deterministic | openai_compatible
+  openai_compatible:
+    base_url: http://127.0.0.1:8000/v1
+    model: Qwen/Qwen3-8B
+    temperature: 0.1
+    max_tokens: 512
+    # Cloud hosts are rejected by Settings validator (RFP Part 6).
+
+embeddings:
+  backend: hash  # hash | sentence_transformers
+  model: BAAI/bge-m3
+  version: hash-embed-v1
+  dim: 384
+
+reranker:
+  backend: lexical_fusion

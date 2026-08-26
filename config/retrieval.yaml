@@ -1,0 +1,22 @@
+hybrid:
+  dense_weight: 0.55
+  sparse_weight: 0.45
+  top_k_dense: 20
+  top_k_sparse: 20
+  top_k_final: 8
+  rrf_k: 60
+
+filters:
+  respect_effective_dates: true
+  drop_superseded: true
+  enforce_acl: true
+
+reranker:
+  enabled: true
+  backend: lexical_fusion  # lexical_fusion | cross_encoder
+
+index:
+  alias: ssc-public-current
+  name: ssc-public-embed-v1-chunk-v1
+  embedding_model_version: hash-embed-v1
+  chunking_version: chunk-v1

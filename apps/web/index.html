@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SSC GenAI Chatbot Demo</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <h1>SSC Candidate Assistant</h1>
+        <p class="sub">On-prem agentic RAG · mandatory retrieval · auth outside the model</p>
+      </div>
+      <div class="auth-panel">
+        <label>
+          Mode
+          <select id="mode">
+            <option value="public">Public (anonymous)</option>
+            <option value="cand-1001">Logged in: Asha Verma (cand-1001)</option>
+            <option value="cand-2002">Logged in: Ravi Kumar (cand-2002)</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <main id="messages" class="messages"></main>
+
+    <aside class="meta" id="meta">
+      <h2>Response metadata</h2>
+      <pre id="meta-body">Ask a question to see citations and evidence state.</pre>
+    </aside>
+
+    <form id="chat-form" class="composer">
+      <input id="input" type="text" placeholder="Ask about CGL age limit, fees, or your application status…" autocomplete="off" />
+      <button type="submit">Send</button>
+    </form>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
